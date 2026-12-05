@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "CamStrings",
+  "short_name": "CamStrings",
+  "description": "A hand-tracked air harp. Stretch light, pluck sound.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090b13",
+  "theme_color": "#090b13",
+  "lang": "en",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

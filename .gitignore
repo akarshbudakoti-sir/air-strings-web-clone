@@ -1,0 +1,7 @@
+node_modules/
+dist/
+public/vision/
+playwright-report/
+test-results/
+coverage/
+.DS_Store

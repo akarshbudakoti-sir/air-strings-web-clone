@@ -1,0 +1,12 @@
+CamStrings incorporates the following independent software:
+
+MediaPipe Tasks Vision, by Google LLC and MediaPipe contributors.
+Source and license: https://github.com/google-ai-edge/mediapipe
+Runtime dependency: @mediapipe/tasks-vision (Apache-2.0)
+Runtime library license text: licenses/Apache-2.0.txt
+
+The Hand Landmarker model is downloaded at build time from Google's versioned MediaPipe model distribution. Model source, reference and documentation:
+https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker
+https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+
+Original Sonic Strings (by Sonic Deadhorse) is the inspiration only. No source, original branding, artwork, shader, recording, or TouchDesigner file from that work is included in CamStrings.

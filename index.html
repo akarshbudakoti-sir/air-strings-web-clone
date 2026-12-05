@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#04070f" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="CamStrings (Air Strings — Web Clone): real-time hand-tracked glowing air harp instrument powered by local camera tracking and Web Audio synthesis."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CamStrings" />
+    <title>CamStrings — Air Strings — Web Clone</title>
+    <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="instrument-header">
+        <div class="brand">
+          <img
+            src="%BASE_URL%icons/icon-192.png"
+            alt="CamStrings icon"
+            class="brand-icon"
+            width="40"
+            height="40"
+          />
+          <div class="brand-copy">
+            <h1 class="brand-title">CamStrings</h1>
+            <p class="brand-subtitle">Air Strings — Web Clone</p>
+          </div>
+        </div>
+
+        <div class="telemetry-rack" aria-label="Live instrument telemetry">
+          <div class="telemetry-cell telemetry-cell--note">
+            <span class="telemetry-label">Pitch</span>
+            <output id="latest-note" class="telemetry-value telemetry-value--note" aria-live="off"
+              >—</output
+            >
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">Hands</span>
+            <span id="hands-count" class="telemetry-value">0</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">Strings</span>
+            <span id="strings-count" class="telemetry-value">0</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="stage-workspace">
+        <section id="stage" class="stage" aria-label="Optical air strings stage">
+          <video
+            id="camera"
+            class="stage-video"
+            autoplay
+            playsinline
+            muted
+            aria-label="Mirrored local camera preview"
+          ></video>
+          <canvas
+            id="strings"
+            class="stage-canvas"
+            aria-label="Glowing air strings visualizer"
+          ></canvas>
+
+          <div class="stage-frame" aria-hidden="true">
+            <span class="corner corner--tl"></span>
+            <span class="corner corner--tr"></span>
+            <span class="corner corner--bl"></span>
+            <span class="corner corner--br"></span>
+            <span class="stage-scale-mark stage-scale-mark--left">OPTICAL HARP // LIVE</span>
+            <span class="stage-scale-mark stage-scale-mark--right">LOCAL SYNTH</span>
+          </div>
+
+          <div id="stage-hint" class="stage-hint" aria-hidden="true">
+            <div class="stage-hint-card">
+              <div class="stage-hint-emblem">
+                <img
+                  src="%BASE_URL%icons/icon-192.png"
+                  alt=""
+                  width="64"
+                  height="64"
+                  class="stage-hint-logo"
+                />
+                <span class="stage-hint-ring"></span>
+              </div>
+              <p class="stage-hint-eyebrow">Camera Standby</p>
+              <h2 class="stage-hint-title">Stretch light between your fingertips</h2>
+              <p class="stage-hint-body">
+                Press <strong>Start Camera</strong> below to activate local hand tracking. Spread
+                your fingers to pull glowing strings taut, then flick across them to pluck notes.
+              </p>
+              <p class="stage-hint-privacy">
+                <span class="privacy-dot" aria-hidden="true"></span>
+                Video stays local; nothing is uploaded.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div class="status-row">
+          <div id="notice" class="notice" role="status" aria-live="polite" aria-atomic="true">
+            Ready. Click Start Camera to begin — video stays local; nothing is uploaded.
+          </div>
+        </div>
+      </main>
+
+      <footer class="control-deck" aria-label="Instrument controls">
+        <div class="transport-bar">
+          <div class="transport-group transport-group--primary">
+            <button id="start" type="button" class="btn btn-primary">Start Camera</button>
+            <button id="stop" type="button" class="btn btn-secondary" hidden>Stop Camera</button>
+            <button id="enable-audio" type="button" class="btn btn-accent" hidden>
+              Enable Audio
+            </button>
+          </div>
+
+          <div class="transport-group transport-group--utility">
+            <button id="mute" type="button" class="btn btn-ghost" aria-pressed="false">Mute</button>
+            <button
+              id="panic"
+              type="button"
+              class="btn btn-danger"
+              disabled
+              title="Silence all active voices and reset strings"
+            >
+              Panic
+            </button>
+            <button
+              id="settings-button"
+              type="button"
+              class="btn btn-ghost"
+              aria-haspopup="dialog"
+              aria-controls="settings"
+            >
+              Settings
+            </button>
+          </div>
+        </div>
+
+        <div class="instruction-strip" aria-label="Quick play guide">
+          <ol class="instruction-steps">
+            <li class="instruction-step">
+              <span class="step-index">01</span>
+              <span class="step-text">Raise 1–2 hands in frame</span>
+            </li>
+            <li class="instruction-step">
+              <span class="step-index">02</span>
+              <span class="step-text">Spread fingertips to tension strings</span>
+            </li>
+            <li class="instruction-step">
+              <span class="step-index">03</span>
+              <span class="step-text"
+                >Flick to pluck · longer = lower · pinch both hands to anchor</span
+              >
+            </li>
+          </ol>
+
+          <p class="privacy-note">
+            <span class="privacy-dot" aria-hidden="true"></span>
+            Video stays local; nothing is uploaded.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <dialog id="settings" class="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog" class="settings-form">
+        <div class="settings-header">
+          <div>
+            <p class="settings-eyebrow">CamStrings</p>
+            <h2 id="settings-title" class="settings-title">Instrument Settings</h2>
+          </div>
+          <button
+            type="submit"
+            value="close"
+            class="btn btn-ghost btn-compact"
+            aria-label="Close settings"
+          >
+            Close
+          </button>
+        </div>
+
+        <div class="settings-grid">
+          <div class="field">
+            <div class="field-header">
+              <label for="sensitivity" class="field-label">Pluck Sensitivity</label>
+              <span class="field-hint">0.5x – 2.0x</span>
+            </div>
+            <input
+              id="sensitivity"
+              name="sensitivity"
+              type="range"
+              min="0.5"
+              max="2"
+              step="0.05"
+              value="1"
+              class="range-input"
+            />
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label for="volume" class="field-label">Master Volume</label>
+              <span class="field-hint">0 – 100%</span>
+            </div>
+            <input
+              id="volume"
+              name="volume"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.75"
+              class="range-input"
+            />
+          </div>
+
+          <div class="field">
+            <label for="scale" class="field-label">Pitch Scale</label>
+            <select id="scale" name="scale" class="select-input">
+              <option value="continuous">Continuous Pitch</option>
+              <option value="pentatonic">Pentatonic Quantized</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="max-hands" class="field-label">Max Tracked Hands</label>
+            <select id="max-hands" name="max-hands" class="select-input">
+              <option value="1">1 Hand</option>
+              <option value="2" selected>2 Hands</option>
+            </select>
+          </div>
+
+          <fieldset class="toggle-group">
+            <legend class="toggle-legend">Stage &amp; Accessibility</legend>
+
+            <label class="toggle-row" for="preview">
+              <span class="toggle-copy">
+                <span class="toggle-title">Show Camera Preview</span>
+                <span class="toggle-desc">Mirrored darkened webcam layer behind strings</span>
+              </span>
+              <input id="preview" name="preview" type="checkbox" checked class="toggle-input" />
+            </label>
+
+            <label class="toggle-row" for="landmarks">
+              <span class="toggle-copy">
+                <span class="toggle-title">Show Hand Landmarks</span>
+                <span class="toggle-desc">Overlay 21-point skeletal wireframe per hand</span>
+              </span>
+              <input id="landmarks" name="landmarks" type="checkbox" class="toggle-input" />
+            </label>
+
+            <label class="toggle-row" for="reduced-motion">
+              <span class="toggle-copy">
+                <span class="toggle-title">Reduced Motion</span>
+                <span class="toggle-desc">Calm string vibration and disable traveling sparks</span>
+              </span>
+              <input
+                id="reduced-motion"
+                name="reduced-motion"
+                type="checkbox"
+                class="toggle-input"
+              />
+            </label>
+          </fieldset>
+        </div>
+
+        <div class="settings-footer">
+          <p class="settings-footnote">
+            Video stays local; nothing is uploaded. Unofficial homage inspired by Sonic Deadhorse’s
+            Sonic Strings.
+          </p>
+          <button type="submit" value="close" class="btn btn-primary">Close</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
